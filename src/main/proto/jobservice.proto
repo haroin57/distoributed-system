@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package jobs;
+
+option java_package = "com.example.distributedsystem.proto";
+option java_multiple_files = true;
+
+service JobService {
+  rpc SubmitJob (JobRequest) returns (JobResponse);
+  rpc FetchJob (WorkerRequest) returns (JobAssignment);
+  rpc ReportResult (JobResult) returns (ReportAck);
+  rpc Heartbeat (HeartbeatRequest) returns (HeartbeatAck);
+}
+
+message JobRequest {
+  string payload = 1;
+}
+
+message JobResponse {
+  string job_id = 1;
+}
+
+message WorkerRequest {
+  string worker_id = 1;
+}
+
+message JobAssignment {
+  string job_id = 1;
+  string payload = 2;
+}
+
+message JobResult {
+  string job_id = 1;
+  string worker_id = 2;
+  string status = 3; // SUCCESS | FAILURE
+  string log = 4;
+  int64 started_at_ms = 5;
+  int64 finished_at_ms = 6;
+}
+
+message HeartbeatRequest {
+  string worker_id = 1;
+  int64 ts_ms = 2;
+}
+
+message HeartbeatAck {}
+
+message ReportAck {}
